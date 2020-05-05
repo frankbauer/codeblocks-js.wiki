@@ -1,4 +1,3 @@
-# Home
 Welcome to the **codeblocks-js** wiki!
 
 **codeblocks-js** is a javascript library that allows you to add executable source-code editors to your website. The written code is compiled and executed inside the browser (client-side). Your server only needs to deploy static web content.
