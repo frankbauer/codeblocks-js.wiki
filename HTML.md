@@ -21,10 +21,10 @@ The following attributes are currently supported:
     * java
         * 001 [None]: Slow but best compatible with regular desktop java. Based on Dopio. 
         * **100** [Argument-Passing, User-Termination]: Faster compile times, behaves different to desktop java (ie. no IndexOutOfBounds Exceptions, No Scanners...). 
-        * 101 [Argument-Passing, User-Termination, Message-Passing, Persistent-Arguments]: Same as v100, but includes `de.lgdv`-Namespace as well as minor fixes
+        * 101 [Argument-Passing, Persistent-Arguments, User-Termination, Message-Passing, Keep-Alive]: Same as v100, but includes `de.lgdv`-Namespace as well as minor fixes
     * javascript
         * 100 [None]
-        * **101** [Continuous-Compilation, Argument-Passing, Persistent-Arguments, User-Termination]: Handles output-length restrictions differently.
+        * **101** [Continuous-Compilation, Argument-Passing, Persistent-Arguments, User-Termination, Worker-Libs]: Handles output-length restrictions differently.
     * python
         * 100 [None]
         * 101 [Continuous-Compilation, User-Termination]
