@@ -25,6 +25,8 @@ The following attributes are currently supported:
     * javascript
         * 100 [None]
         * **101** [Continuous-Compilation, Argument-Passing, Persistent-Arguments, User-Termination, Worker-Libs]: Handles output-length restrictions differently.
+       * 102 [Continuous-Compilation, Argument-Passing, Persistent-Arguments, User-Termination, Worker-Libs Message-Passing, Keep-Alive]: Includes API to facilitate message passing
+
     * python
         * 100 [None]
         * 101 [Continuous-Compilation, User-Termination]
