@@ -6,7 +6,18 @@ The main HTML-Element for a CodeBlock-Entity. `<codeblockseditor></codeblocksedi
 ### Attributes
 The following attributes are currently supported:
 * `data-code-theme` (string, default:**xq-light**): The theme for all static code-boxes. You may choose one of the following:
-    * 
+    * base16-light
+    * base16-dark
+    * blackboard
+    * duotone-light
+    * duotone-dark
+    * mbo
+    * mdn-like
+    * neo
+    * solarized light
+    * solarized dark
+    * xq-light
+    * xq-dark
 * `data-compiler` (string, default:**javascript**): Select the language you will use. Some languages are executable, meaning we can compile the code inside the browser and run the code. The choice of language will determine available compilers as well as the selected syntax-highlighting engine. Supported Languages are:
     * *java* [executable]
     * **javascript** [executable]
@@ -43,4 +54,4 @@ The following attributes are currently supported:
     * magic: Everything before the magic string `\n\n<JSON>\n` is handles as *text*, everything after as 'json'
 * `data-run-code` (bool, default:**false**): when `true` allows users to compile and run the code from the browser. Only available for executable languages (see `data-compiler`). 
 * `data-solution-theme` (string, default:**solarized light**): The Theme for all solution boxes. See `data-code-theme` for all supported values.
-* `data-readonly` (bool, default:**false**): All code-boxes are set to readonly. Does only not apply in edit-mode.
+* `data-readonly` (bool, default:**false**): All code-boxes are set to readonly. Does only not apply to the editor view.
