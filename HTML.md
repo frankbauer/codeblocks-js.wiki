@@ -1,7 +1,7 @@
 # HTML Components
 
 ## `codeblockseditor` or `codeblocks`-Element
-The main HTML-Element for a CodeBlock-Entity. `<codeblockseditor></codeblockseditor>` or `<div codeblockseditor></div>` will generate the editor view, while `<codeblocks></codeblocks>` or `<div codeblocks></div>` switches to the presentation view. Bith share the same set of configuration attributes and sub-elements.
+The main HTML-Element for a CodeBlock-Entity. `<codeblockseditor></codeblockseditor>` or `<div codeblockseditor></div>` will generate the editor view, while `<codeblocks></codeblocks>` or `<div codeblocks></div>` switches to the presentation view. Both share the same set of configuration attributes and sub-elements.
 
 ### Attributes
 The following attributes are currently supported:
