@@ -42,10 +42,10 @@ The following attributes are currently supported:
 
     * python
         * 100 [None]
-        * 101 [Continuous-Compilation, User-Termination]
+        * **101** [Continuous-Compilation, User-Termination]
         * 102 [Continuous-Compilation, Argument-Passing, Persistent-Arguments, User-Termination] This changes the Python processor from sculpt to pyodide. Pyodide includes frequently used python libraries like numpy.
     * glsl
-        * 100 [None]
+        * **100** [None]
 * `data-continuous-compilation`(bool, default:**false**): Only in presentation view and only for supported languages (see description of `data-compiler-version`). Will automatically execute the worker when code in an answer box changes. Users do not have press the Run-Button. 
 * `data-execution-timeout` (number in ms, default:**5000**): maximum allowed execution time in ms (not including compile time). The System will automatically terminate the worker-thread after the given time.
 * `data-max-characters` (number, default:**10000**): maximum number of characters presented to the user. This does not include JSON-data that sent by the worker.
