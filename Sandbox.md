@@ -1,6 +1,23 @@
 # Script-Version 2.0
 
 This is the last Script version that does not run Sandboxed and thus has unrestricted access to the DOM and all global javascript.
+## Methods
+* `init(canvasElement: JQuery<HTMLElement>, outputElement: JQuery<HTMLElement>, scope: JQuery<HTMLElement>, runner: () => void): void`
+* `update(txt: string, json: object | undefined, canvasElement: JQuery<HTMLElement>, outputElement: JQuery<HTMLElement>): string | undefined`
+
+## Optional Methods
+* `setupDOM(canvasElement: JQuery<HTMLElement>, outputElement: JQuery<HTMLElement> | undefined, scope: JQuery<HTMLElement>): void`
+* `getResources(): IResourceInfo[]`
+* `reset(canvasElement: JQuery<HTMLElement>): void`
+* `onParseError(initialOutput: string, parseError: string): void`
+* `onMessage(cmd: string, data: any): void`
+* `addArgumentsTo(args: object | string[]): void`
+* `beforeStart(): void`
+* `whenFinished(args: string[] | object, resultData?: object | any[]): void`
+
+## Fields
+* `RESOURCES: any[]` - Content of the fetched resources specified by `getResources`
+* `DATA: any[]` - Content of the resources defined by Data Blocks
 
 ## Livecycle
 ### Page Load
@@ -11,7 +28,7 @@ This is the last Script version that does not run Sandboxed and thus has unrestr
 * `setupDOM` is called
 * Libraries are loaded
 * Page Highlighting and Text-Replacement **finished**
-* `getResources` is called and  
+* `getResources` is called  
 * Resources are fetched and `this.RESOURCES` is populated with results
 * `init` is called
 
@@ -27,4 +44,3 @@ This is the last Script version that does not run Sandboxed and thus has unrestr
 * Worker is terminated
 * `update`is called with the results
 
-## Methods
