@@ -3,6 +3,12 @@
 This is the last Script version that does not run Sandboxed and thus has unrestricted access to the DOM and all global javascript.
 ## Methods
 * `init(canvasElement: JQuery<HTMLElement>, outputElement: JQuery<HTMLElement>, scope: JQuery<HTMLElement>, runner: () => void): void`
+Called when the Sandbox Object is ready to be initialized. At this point all Layout processes on the pages DOM have finished (MathJax processing, Tag-Replacement...), all libraries were loaded and all Resources fetched.
+  * `canvasElement`: A JQuery Reference to the DOM-Element that contains the canvas for this Sandbox
+  * `outputElement `: A JQuery Reference to the DOM-Element that the Run Button and the Result-Output of the Program 
+  * `scope`: A JQuery Reference to the DOM-Element that contains all Elements belonging to this Question
+  * `runner`: An Object that gives you direct access to the run-Button of the page. This allows you programmatically run the code. 
+
 * `update(txt: string, json: object | undefined, canvasElement: JQuery<HTMLElement>, outputElement: JQuery<HTMLElement>): string | undefined`
 
 ## Optional Methods
