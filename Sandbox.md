@@ -1,64 +1,91 @@
-# Script-Version 2.0
+# Playground Scripting (DOM-Code)
 
-This is the last Script version that does not run Sandboxed and thus has unrestricted access to the DOM and all global javascript.
-## Methods
-* `init(canvasElement: JQuery<HTMLElement>, outputElement: JQuery<HTMLElement>, scope: JQuery<HTMLElement>, runner: () => void): void`
-Called when the Sandbox Object is ready to be initialized. At this point all Layout processes on the pages DOM have finished (MathJax processing, Tag-Replacement...), all libraries were loaded and all Resources fetched.
-  * `canvasElement`: A JQuery Reference to the DOM-Element that contains the canvas for this Sandbox
-  * `outputElement `: A JQuery Reference to the DOM-Element that the Run Button and the Result-Output of the Program 
-  * `scope`: A JQuery Reference to the DOM-Element that contains all Elements belonging to this Question
-  * `runner`: An Object that gives you direct access to the run-Button of the page. This allows you programmatically run the code. 
+Playground blocks allow you to write JavaScript code that runs in the context of the DOM. This is used to visualize results, create interactive charts, or manipulate page elements.
 
-* `update(txt: string, json: object | undefined, canvasElement: JQuery<HTMLElement>, outputElement: JQuery<HTMLElement>): string | undefined`
-  Called when the Code was executed and the final results should get presented.
-  * `txt`: The plain text results of the code execution. i.e. what the program was writing to stdout or the console.
-  * `json`: The json-results of the code execution. If the json parsing fails, the optional method `onParseError ` is called. Depending on the Output Handling of the code, this object is derived differently:
-    * **Text+JSON**: Everything that was printed to stdout/console before the magic String `\n\n<JSON>\n` is considered plain text and written to the `txt`-argument, everything after that string is parsed into the json object.
-    * **Text+Data**: The special API-Method `CodeBlocks.postResult(data)` needs to be called from the Program to define the json-Data
-    * **JSON-Only**: The complete output is parsed into a json-object
-    * **Automatic**: If `CodeBlocks.postResult(data)` was called, that data is used. If the magic string `\n\n<JSON>\n` is present the output is processed as **Text+JSON**. Otherwise the enigine will try to parse the output as json-object. If it succeeds, the output is processed as **JSON-Only**. Otherwise **Text-Only** is assumed.
-  * `canvasElement`: A JQuery Reference to the DOM-Element that contains the canvas for this Sandbox
-  * `outputElement `: A JQuery Reference to the DOM-Element that the Run Button and the Result-Output of the Program 
+## Script Versions
 
-## Optional Methods
-* `setupDOM(canvasElement: JQuery<HTMLElement>, outputElement: JQuery<HTMLElement> | undefined, scope: JQuery<HTMLElement>): void`
-  * `canvasElement`: A JQuery Reference to the DOM-Element that contains the canvas for this Sandbox
-  * `outputElement `: A JQuery Reference to the DOM-Element that the Run Button and the Result-Output of the Program 
-  * `scope`: A JQuery Reference to the DOM-Element that contains all Elements belonging to this Question
-* `getResources(): IResourceInfo[]`
-* `reset(canvasElement: JQuery<HTMLElement>): void`
-* `onParseError(initialOutput: string, parseError: string): void`
-* `onMessage(cmd: string, data: any): void`
-* `addArgumentsTo(args: object | string[]): void`
-* `beforeStart(): void`
-* `whenFinished(args: string[] | object, resultData?: object | any[]): void`
+### Version 3 (v102, Current, Sandboxed)
 
-## Fields
-* `RESOURCES: any[]` - Content of the fetched resources specified by `getResources`
-* `DATA: any[]` - Content of the resources defined by Data Blocks
+This version runs in a sandboxed environment using a `with(sandbox)` proxy. It provides clean access to system utilities and library instances.
 
-## Livecycle
-### Page Load
-* Page Loads 
-* Page Highlighting and Text-Replacements are **started** but not yet finished)
-* DOM-Libraries begin to download
-* `this.DATA` is populated from Data-Blocks
-* `setupDOM` is called
-* Libraries are loaded
-* Page Highlighting and Text-Replacement **finished**
-* `getResources` is called  
-* Resources are fetched and `this.RESOURCES` is populated with results
-* `init` is called
+#### Properties available via `this` (or directly in scope)
 
-### Code Execution
-* Code was compiled successfully
-* when AutoReste is `true`, the **Page Load**-sequence is run otherwise `reset` is called)
-* `addArgumentsTo` is called
-*  The Worker is prepared and started
-*  Worked Libraries are imported
-* `beforeStart` is called (only if message passing was enabled)
-* main program gets executed on Worker
-* `whenFinished` is called (only if message passing was enabled)
-* Worker is terminated
-* `update`is called with the results
+- `canvasElement`: A JQuery reference to the DOM element for this playground.
+- `outputElement`: A JQuery reference to the element where text output is displayed.
+- `scope`: An enhanced scope object (`SmartScope`) providing access to related elements.
+- `runner`: Access to the execution controller (e.g., `runner.run()`).
+- `RESOURCES`: Array/Object containing the fetched resources specified by `getResources()`.
+- Data Instances: Any `DATA`block defined in the same container is available by its name
+- Library Instances: Any `LIBRARY` block defined in the same container is automatically instantiated and available by its name.
 
+#### Methods to implement
+
+Your playground code should return an object with the following methods:
+
+- `setupDOM()`: Called once when the DOM is ready but before execution. Use this to prepare your canvas or UI.
+- `init()`: Called when the playground is initialized.
+- `update(txt, json)`: Called whenever the worker code finishes execution.
+    - `txt`: The raw string output from the worker.
+    - `json`: Parsed JSON data from the worker (if applicable).
+- `reset()`: Called before a new execution to clear previous state.
+- `onASTAvailable(ast)`: Called if `data-emit-ast` is enabled and a new AST is generated.
+- `onParseError(initialOutput, parseError)`: Called when JSON parsing of the worker output fails.
+- `onMessage(cmd, data)`: Called when a message is received from the worker (requires `data-message-passing`).
+- `beforeStart()`: Called just before the worker starts execution.
+- `whenFinished(args, resultData)`: Called when the worker finishes execution. `args` contains the (potentially modified) arguments, and `resultData` contains any data posted via `CodeBlocks.postResult`.
+- `addArgumentsTo(args)`: Use this to add custom arguments to be passed to the worker code. `args` is either an array or an object depending on the language.
+- `getResources()`: Return an array of `IResourceInfo` objects (`{ uri: string, type: 'json'|'image'|'text'|'blob'|'buffer', name?: string }`) to be pre-fetched and made available in `this.RESOURCES`.
+
+#### Example
+
+```javascript
+export default {
+    setupDOM() {
+        this.canvasElement.html('<canvas id="myChart"></canvas>')
+    },
+    update(txt, data) {
+        console.log('Worker said:', txt)
+        if (data) {
+            // Use a library instance named 'chartHelper'
+            chartHelper.render(data)
+        }
+    },
+}
+```
+
+---
+
+### Version 2 ( v101, Legacy, Sandboxed)
+
+Similar to 3 but with a simpler scope resolution and no block scope properties.
+
+#### Methods
+
+- `init(canvasElement, outputElement, scope, runner)`
+- `update(txt, json, canvasElement, outputElement)`
+- `setupDOM(canvasElement, outputElement, scope)`
+- `getResources()`
+- `reset(canvasElement)`
+- `onParseError(initialOutput, parseError)`
+- `onMessage(cmd, data)`
+- `addArgumentsTo(args)`
+- `beforeStart()`
+- `whenFinished(args, resultData)`
+
+#### Properties
+
+- `RESOURCES`: Array/Object containing the fetched resources specified by `getResources()`.
+- `DATA`: Object containing all contents from `DATA` blocks.
+
+---
+
+### Script-Version 1 (Ancient, Non-Sandboxed)
+
+This is an old version that does not run sandboxed and has unrestricted access to the global scope. It is kept for backward compatibility.
+
+#### Methods
+
+- `init(canvasElement, outputElement)`
+- `update(txt, json, canvasElement, outputElement)`
+- `reset(canvasElement)`
+- `onParseError(initialOutput, parseError)`
