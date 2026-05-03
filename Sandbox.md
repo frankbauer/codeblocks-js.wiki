@@ -31,8 +31,9 @@ Your playground code should return an object with the following methods:
 - `onASTAvailable(ast)`: Called if `data-emit-ast` is enabled and a new AST is generated.
 - `onParseError(initialOutput, parseError)`: Called when JSON parsing of the worker output fails.
 - `onMessage(cmd, data)`: Called when a message is received from the worker (requires `data-message-passing`).
-- `beforeStart()`: Called just before the worker starts execution.
-- `whenFinished(args, resultData)`: Called when the worker finishes execution. `args` contains the (potentially modified) arguments, and `resultData` contains any data posted via `CodeBlocks.postResult`.
+- `beforeStart()`: Called just before the `main` method of the worker starts execution.
+- `whenFinished(args, resultData)`: Called immediately after the `main` method of the worker finishes. `args` contains the (potentially modified) arguments, and `resultData` contains any data posted via `CodeBlocks.postResult`. If `keepAlive` is enabled, the worker remains active to process further messages.
+- `afterStop()`: Called when the execution environment is completely shut down. This happens after `whenFinished` (if `keepAlive` is disabled), when the user manually stops the execution, or if the application crashes/times out.
 - `addArgumentsTo(args)`: Use this to add custom arguments to be passed to the worker code. `args` is either an array or an object depending on the language.
 - `getResources()`: Return an array of `IResourceInfo` objects (`{ uri: string, type: 'json'|'image'|'text'|'blob'|'buffer', name?: string }`) to be pre-fetched and made available in `this.RESOURCES`.
 
