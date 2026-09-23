@@ -85,10 +85,11 @@ A DOM execution block (Canvas).
 A reusable JavaScript module available to other blocks.
 
 - Attributes:
-    - `data-name` (string, **required**): The name under which the library is available.
+    - `data-name` (string, **required** for custom libraries): The name under which the library is available.
+    - `data-embedded-library` (string): Use a [built-in library](Libraries#built-in-libraries) (`objectManager`, `domManager`, `canvasManager`, `badgeManager`, `testManager`) instead of the block content. The library is then published under this id and `data-name` is ignored.
     - `data-version` (string): Script version.
     - `data-code-expanded` (string): Initial code editor state (`tiny`, `auto`, `large`).
-- Content: JavaScript code exporting a module.
+- Content: JavaScript code exporting a module. See [Library Blocks](Libraries) for how to write one.
 
 ### `DATA`
 
@@ -98,3 +99,47 @@ A block to store static data (JSON/Text) accessible in code.
     - `data-name` (string, **required**): Key name for the data.
     - `data-code-expanded` (string): Initial code editor state (`tiny`, `auto`, `large`).
 - Content: The data content.
+
+### `TEXT`
+
+A rich-text block, rendered as-is in presentation mode and edited via a raw HTML
+source editor with a live preview in edit mode.
+
+- Attributes:
+    - `data-layout` (string, default: **`auto`**): Arrangement of the source editor and
+      the preview while editing this block.
+        - `auto`: Side by side once there is enough width, stacked otherwise (the
+          previous, and still default, behaviour).
+        - `vertical`: Always side by side.
+        - `horizontal`: Always stacked top/bottom.
+- Content: The (HTML) text content.
+
+---
+
+## Icons in HTML content
+
+Anywhere you author HTML — a `TEXT` block, a `LIBRARY`'s rendered UI, output written
+by a `PLAYGROUND` — you can show an icon with:
+
+```html
+<cb-icon>circle-check</cb-icon>
+```
+
+Browse available names at **[lucide.dev/icons](https://lucide.dev/icons)** and use the
+kebab-case name shown there (e.g. `circle-check`, `triangle-alert`, `star`). Icons are
+bundled with codeblocks-js itself, so this works everywhere this plugin runs — no
+external font or stylesheet required, unlike icon-font markup (e.g.
+`<i class="material-icons">check</i>`), which only renders where that font happens to
+already be loaded.
+
+`<cb-icon>` is a real HTML element, so it takes normal attributes just like `<i>` did:
+
+```html
+<cb-icon style="color:red; font-size:20px">circle-x</cb-icon>
+<cb-icon class="my-warning-icon">triangle-alert</cb-icon>
+```
+
+The icon inherits text color (`currentColor`) and scales with font size (`1em`) unless
+overridden. It also renders correctly no matter how the markup reaches the page —
+written directly in a TEXT block, injected later via `this.scope.find(...).html(...)`,
+or built up as a string in a `LIBRARY`'s `this.libraryElement.html(...)` call.

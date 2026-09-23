@@ -23,10 +23,12 @@ There are two types of code we support:
 - Live-Code execution (run while you type)
 - Randomizer for dynamic content
 - Import/Export of codeblocks configurations
+- Bundled icon set (`<cb-icon>`) usable in any authored HTML content
 
 ## Documentation
 
 - [HTML Components & Attributes](HTML) - How to define CodeBlocks in your HTML.
 - [Playground Scripting](Sandbox) - How to write DOM-Code for visualizations.
+- [Library Blocks](Libraries) - Reusable DOM-Code, `create(context)` and the built-in libraries ([objectManager](Library-objectManager), [domManager](Library-domManager), [canvasManager](Library-canvasManager), [badgeManager](Library-badgeManager), [testManager](Library-testManager)).
 - [Mounting](Mounting) - How to mount CodeBlocks to your page.
 - [Import & Export](ImportExport) - How to move configurations between environments.

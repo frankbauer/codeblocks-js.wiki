@@ -16,7 +16,15 @@ This version runs in a sandboxed environment using a `with(sandbox)` proxy. It p
 - `runner`: Access to the execution controller (e.g., `runner.run()`).
 - `RESOURCES`: Array/Object containing the fetched resources specified by `getResources()`.
 - Data Instances: Any `DATA`block defined in the same container is available by its name
-- Library Instances: Any `LIBRARY` block defined in the same container is automatically instantiated and available by its name.
+- Library Instances: The public interface of every `LIBRARY` block in the same container is available by its name. See [Library Blocks](Libraries).
+- `CODE`: A read-only array of all source code blocks, in the order they are assembled into the program. Each entry has:
+    - `name`: The name of the block (may be empty).
+    - `type`: `'solution'` (editable by the student), `'regular'` (static/read-only) or `'hidden'`.
+    - `content`: The current content of the block as shown in the editor.
+    - `id`, `uuid`: Identify the block.
+
+  `this.CODE` always reflects the editor contents. To change the code for a run, use `alterCodeBeforeRun(code)`.
+- `LANGUAGE`: The language of the app's code, as set in the settings: `'java'`, `'javascript'`, `'python'` or `'glsl'`.
 
 #### Methods to implement
 
@@ -34,6 +42,7 @@ Your playground code should return an object with the following methods:
 - `beforeStart()`: Called just before the `main` method of the worker starts execution.
 - `whenFinished(args, resultData)`: Called immediately after the `main` method of the worker finishes. `args` contains the (potentially modified) arguments, and `resultData` contains any data posted via `CodeBlocks.postResult`. If `keepAlive` is enabled, the worker remains active to process further messages.
 - `afterStop()`: Called when the execution environment is completely shut down. This happens after `whenFinished` (if `keepAlive` is disabled), when the user manually stops the execution, or if the application crashes/times out.
+- `alterCodeBeforeRun(code)`: Called right before the source code is assembled and sent to the compiler (before `addArgumentsTo`). See [Altering the code before a run](#altering-the-code-before-a-run).
 - `addArgumentsTo(args)`: Use this to add custom arguments to be passed to the worker code. `args` is either an array or an object depending on the language.
 - `getResources()`: Return an array of `IResourceInfo` objects (`{ uri: string, type: 'json'|'image'|'text'|'blob'|'buffer', name?: string }`) to be pre-fetched and made available in `this.RESOURCES`.
 
@@ -47,12 +56,49 @@ export default {
     update(txt, data) {
         console.log('Worker said:', txt)
         if (data) {
-            // Use a library instance named 'chartHelper'
+            // Use a library instance named 'chartHelper' (see Library Blocks)
             chartHelper.render(data)
         }
     },
 }
 ```
+
+#### Altering the code before a run
+
+`alterCodeBeforeRun(code)` receives an array with the same entries as `this.CODE`, extended by:
+
+- `set(content)`: Replaces the content of this block for the upcoming run.
+- `reset()`: Removes a previously set replacement.
+- `originalContent`: The content as stored in the editor (`content` returns the replacement, if one was set).
+- `isOverridden`: `true` if `set()` was called for this entry.
+
+The change is transient: it only affects the code of this run, and the editors and the stored question are never modified. The entries can only be changed while `alterCodeBeforeRun` is running; calling `set()` or `reset()` later (e.g. from `update`) throws an error. If several playgrounds or libraries implement the method, they receive the same entries, so later ones see the changes made by earlier ones.
+
+Libraries can implement `alterCodeBeforeRun(code)` as well (see [call order](Libraries#call-order)).
+
+A typical use case is enabling tests in a hidden block only if the student already wrote the method they test:
+
+```javascript
+export default {
+    alterCodeBeforeRun(code) {
+        const solution = code
+            .filter((c) => c.type === 'solution')
+            .map((c) => c.content)
+            .join('\n')
+        const tests = code.filter((c) => c.type === 'hidden').at(-1)
+
+        if (!/static\s+int\s+randomColor\s*\(/.test(solution)) {
+            // comment out the test, but only for this run
+            tests.set(tests.content.replace('randomColorTest();', '// randomColorTest();'))
+        }
+    },
+    update(txt, json) {},
+}
+```
+
+Keep the number of lines unchanged when altering code, otherwise compiler errors are reported at the wrong line in the editor.
+
+The [testManager](Library-testManager#enabling-and-disabling-test-code) library provides helpers that enable or disable marked test sections this way.
 
 ---
 
