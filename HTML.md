@@ -30,6 +30,29 @@ The following attributes are supported on the main container:
 - `data-persistent-arguments` (boolean, default: **false**): Worker can return modified arguments.
 - `data-scope-selector` (string): CSS selector to define the scope for DOM interactions.
 - `src` (string): URL to a JSON export file to load the entire configuration.
+- `data-question` (number): Id of the container. Used in the names of the form fields (see below). Defaults to a running number.
+- `data-field-names` (string, default: **array**): How the form fields are named. `array` or `flat` (see below).
+
+### Form Fields
+
+Every code block renders a hidden `textarea` holding its content, so the code is submitted with a
+surrounding `<form>` (in the editor also the block options and settings). Nothing in CodeBlocks reads
+these fields, they only exist for the page that processes the form.
+
+The names are built from `data-question` (`<id>`) and the index of the block (`<nr>`):
+
+| Field                        | `data-field-names="array"` | `data-field-names="flat"` |
+| ---------------------------- | -------------------------- | ------------------------- |
+| block content                | `block[<id>][<nr>]`        | `block_<id>_<nr>`         |
+| initial content (editor)     | `alt_block[<id>][<nr>]`    | `alt_block_<id>_<nr>`     |
+| block options (editor)       | `block_options[<id>][<nr>]`| `block_options_<id>_<nr>` |
+| container settings (editor)  | `block_settings[<id>]`     | `block_settings_<id>`     |
+
+PHP parses the `array` names into nested arrays (`$_POST['block'][<id>][<nr>]`), which is what a page
+that stores the blocks expects (e.g. the ILIAS assCodeQuestion plugin). Use `flat` when the blocks are
+only displayed and the surrounding form is processed by code that expects every posted value to be a
+string. For example, the ILIAS STACK question passes every posted value to a string function and fails
+on nested arrays when a code block is shown on the same page.
 
 ### Randomizer Attributes
 
