@@ -25,6 +25,10 @@ This version runs in a sandboxed environment using a `with(sandbox)` proxy. It p
 
   `this.CODE` always reflects the editor contents. To change the code for a run, use `alterCodeBeforeRun(code)`.
 - `LANGUAGE`: The language of the app's code, as set in the settings: `'java'`, `'javascript'`, `'python'` or `'glsl'`.
+- `sanitizeMarkup(html, { strict })`: Returns `html` with everything executable removed (scripts, `on*` handlers, `javascript:` links, iframes, forms, ...).
+    - `strict: true` (default): only formatting markup survives (text styles, lists, tables, links, images, SVG, MathML, `style`/`class` attributes). Form controls, `<style>` elements, `id`s and `name`s are removed as well. The test protocol of the [testManager](Library-testManager) and the [badgeManager](Library-badgeManager) use this mode.
+    - `strict: false`: also keeps form controls, `<style>` elements, `id`s and custom attributes. TEXT blocks use this mode.
+- `escapeText(text)`: Escapes `text` so it is shown verbatim and never read as markup. Use it for everything that comes from the student (`txt`, `json`, parsed code) before you insert it as HTML, e.g. `` scope.find('.msg').html(`Got <b>${escapeText(txt)}</b>`) ``.
 
 #### Methods to implement
 

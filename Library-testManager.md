@@ -45,7 +45,7 @@ Each `TestResult` is:
 | Field    | Description                                                                                 |
 | -------- | ------------------------------------------------------------------------------------------- |
 | `ok`     | `true` (passed), `false` (failed) or `undefined` (could not be tested, shown crossed out).  |
-| `text`   | Description shown in the protocol. May contain HTML.                                        |
+| `text`   | Description shown in the protocol. May contain HTML; it is passed through `sanitizeMarkup` (strict: formatting only, no inputs). Wrap student values in `escapeText(...)`. |
 | `badge`  | Optional badge id (or array of ids) this test contributes to. See [badgeManager](Library-badgeManager). |
 | `sub`    | Optional list of sub-tests (rendered as a nested list).                                     |
 | `hidden` | If `true`, the test is not shown in the protocol but still counts for badges.              |

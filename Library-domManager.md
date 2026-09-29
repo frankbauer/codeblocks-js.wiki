@@ -54,7 +54,7 @@ The DOM Manager has **no public methods**. The block only has to be present: in 
 | `setTextVerticalAlign` | `{ align }`: `TOP`, `MIDDLE`, `BOTTOM`                                                           |
 | `setTextShadow`        | `{ offsetX, offsetY, blurRadius, color }`                                                        |
 | `setFontSize`          | `{ size }` in px (1–500)                                                                         |
-| `setFontFamily`        | `{ family }`: `SANS_SERIF`, `SERIF`, `MONOSPACE`, `ARIAL`, `GEORGIA`, `TIMES_NEW_ROMAN`, `COURIER_NEW`, `VERDANA`, `TREBUCHET_MS`, `IMPACT`, `ROBOTO`, `HELVETICA` |
+| `setFontFamily`        | `{ family }`: `SANS_SERIF`, `SERIF`, `MONOSPACE`, `ARIAL`, `GEORGIA`, `TIMES_NEW_ROMAN`, `COURIER_NEW`, `VERDANA`, `TREBUCHET_MS`, `IMPACT`, `ROBOTO`, `GEIST`, `HELVETICA` |
 | `setFontWeight`        | `{ weight }`: `THIN`, `LIGHT`, `NORMAL`, `MEDIUM`, `BOLD`, `EXTRA_BOLD`                          |
 
 A color is `[r, g, b, a?]`, `{ r, g, b, a? }` (0–255, alpha 0–1), `{ h, s, l, a? }` or `{ h, s, v, a? }` (hue in degrees, the rest 0–1). Invalid values fall back to opaque black.
