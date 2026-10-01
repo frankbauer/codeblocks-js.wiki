@@ -31,4 +31,5 @@ There are two types of code we support:
 - [Playground Scripting](Sandbox) - How to write DOM-Code for visualizations.
 - [Library Blocks](Libraries) - Reusable DOM-Code, `create(context)` and the built-in libraries ([objectManager](Library-objectManager), [domManager](Library-domManager), [canvasManager](Library-canvasManager), [badgeManager](Library-badgeManager), [testManager](Library-testManager)).
 - [Mounting](Mounting) - How to mount CodeBlocks to your page.
+- [Overlays](Overlays) - Grading comments, highlights and scores on editors and playground UIs.
 - [Import & Export](ImportExport) - How to move configurations between environments.

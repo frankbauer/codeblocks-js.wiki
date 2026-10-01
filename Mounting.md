@@ -64,3 +64,5 @@ window.addEventListener('codeblocks:mounted', (event) => {
     console.log('Initial mounting completed!')
 })
 ```
+
+To annotate a mounted app (e.g. grading comments, highlights and scores), wait for `codeblocks:mounted` and call `codeblocks.setOverlay(...)`; see [Overlays](Overlays).

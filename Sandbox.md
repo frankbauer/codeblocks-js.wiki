@@ -140,3 +140,7 @@ This is an old version that does not run sandboxed and has unrestricted access t
 - `update(txt, json, canvasElement, outputElement)`
 - `reset(canvasElement)`
 - `onParseError(initialOutput, parseError)`
+
+## Annotating the playground UI
+
+Host pages can attach comments, borders and scores to elements your playground renders, matched by CSS class. Give such elements stable, unique classes and render them in `init()`/`update()`; see [Overlays](Overlays#preparing-a-playground-ui-for-element-overlays).
