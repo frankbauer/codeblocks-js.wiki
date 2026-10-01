@@ -75,7 +75,7 @@ codeblocks.setOverlay(document.querySelector('#question-12'), {
                     range: '3:21-3:41', // or from: '3:21', to: '3:41' / from: { line: 3, column: 21 }
                     color: 'red',
                     comment: 'Off-by-one: use < instead of <=',
-                    display: 'permanent', // 'hover' (default) or 'permanent'
+                    display: 'permanent', // 'hover' (default), 'permanent' or 'inline'
                     score: { points: -1.5, text: 'Off-by-one' },
                 },
             ],
@@ -121,17 +121,39 @@ The presets `red`, `amber`, `green`, `blue`, `violet` and `gray` adapt to light 
 
 ### Block overlays
 
-| Field        | Entries                                                                                        |
-| ------------ | ---------------------------------------------------------------------------------------------- |
-| `highlights` | `{ range \| from/to, color?, comment?, display?, score?, id? }`                                |
-| `gutter`     | `{ line, text?, color? }`: a dot in the gutter. All markers on one line share a single bubble. |
-| `scores`     | `{ points, text?, unit?, line }` or `{ points, text?, unit?, range \| from/to, color? }`       |
+| Field        | Entries                                                                                                  |
+| ------------ | -------------------------------------------------------------------------------------------------------- |
+| `highlights` | `{ range \| from/to, color?, comment?, display?, score?, align?, id? }`                                  |
+| `gutter`     | `{ line, text?, color? }`: a dot in the gutter. All markers on one line share a single bubble.           |
+| `scores`     | `{ points, text?, unit?, align?, line }` or `{ points, text?, unit?, align?, range \| from/to, color? }` |
 
 - **Hover comments** are shown when the pointer is over the range. Where ranges overlap, the bubble lists all of them, innermost first.
 - **Permanent comments** are shown as a card below the last line of the range. Cards of ranges ending on the same line are stacked.
-- **Scores** are pills at the end of a line, e.g. `−1.5P │ Off-by-one`. Line scores come first, then range scores (on the last line of their range, marked with a dot in the range's color). `unit` defaults to `P`.
-- **Overlapping ranges** each keep their own underline, so you can still tell them apart. Hovering a pill, a card or a bubble entry emphasizes its range.
+- **Inline comments** (`display: 'inline'`) are shown as a pill on the range's last line, placed like the score pills, tinted in the highlight's color, e.g. `● values[values.length] is undefined`. With a `score`, the pill shows the points followed by the comment (`+0.5P │ Use const consistently`) instead of the score's `text`. Long comments are cut off; the full text is shown on hover.
+- **Scores** are pills on the line they belong to, e.g. `−1.5P │ Off-by-one`. Line scores come first, then range scores (on the last line of their range, marked with a dot in the range's color). `unit` defaults to `P`.
+- **Highlights** are drawn as rounded, tinted ranges with a soft ring and glow in their color. **Overlapping ranges** nest: the outer range keeps its ring outside, nested ranges draw their ring inside, so you can still tell them apart. Hovering a pill, a card or a bubble entry emphasizes its range and dims the others.
 - A score with a range is a short form for a highlight with a score and no comment.
+
+### Pill alignment
+
+Score and inline comment pills are placed either right after the code of the line (`'end'`, the default) or at the right edge of the editor (`'right'`). Right-aligned pills stay in view when the editor scrolls horizontally, and a long line runs underneath them.
+
+Set it for everything, per block, or per pill. The most specific setting wins:
+
+```javascript
+codeblocks.setOverlay(12, {
+    pillAlign: 'right', // all blocks
+    blocks: {
+        solution: {
+            pillAlign: 'end', // this block
+            scores: [{ line: 3, points: -1, text: 'Loop bound', align: 'right' }], // this pill
+            highlights: [{ range: '5', comment: 'Nice', display: 'inline', align: 'right' }],
+        },
+    },
+})
+```
+
+Both kinds can be on the same line: the `'end'` pills follow the code, the `'right'` pills sit at the edge.
 
 ### Element overlays
 
