@@ -117,7 +117,7 @@ When the code is edited, annotations move with the code they belong to.
 
 ### Colors
 
-The presets `red`, `amber`, `green`, `blue`, `violet` and `gray` adapt to light and dark themes. Any plain CSS color (`#3b7dd8`, `rgb(…)`) works as well. The default color is `amber`. Range scores without a color use red for negative, green for positive and gray for zero points.
+The presets `red`, `amber`, `green`, `blue`, `violet` and `gray` adapt to light and dark themes. Any plain CSS color (`#4263eb`, `rgb(…)`) works as well. The default color is `amber`. Range scores without a color use red for negative, green for positive and gray for zero points.
 
 ### Block overlays
 
