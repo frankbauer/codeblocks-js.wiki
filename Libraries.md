@@ -59,12 +59,30 @@ Two practical rules:
 | `DATA`          | `create` and later     | Parsed content of all `DATA` blocks, keyed by block name.                                                                                  |
 | `CODE`          | `create` and later     | Read-only list of the source code blocks. See [`this.CODE`](Sandbox#properties-available-via-this-or-directly-in-scope).                   |
 | `LANGUAGE`      | `create` and later     | The language of the app's code (`'java'`, `'javascript'`, `'python'`, `'glsl'`).                                                            |
+| `ASSETS_URL`    | `create` and later     | URL of the bundled asset folder, always ending in `/` (`<codeblocks-baseurl>assets/`). Use it to resolve URLs with the `@assets/` placeholder, see [Base URL and Bundled Assets](Mounting#base-url-and-bundled-assets). |
 | `canvasElement` | `setupDOM` and later   | The playground's canvas element (JQuery).                                                                                                 |
 | `outputElement` | `setupDOM` and later   | The element that displays the text output (JQuery).                                                                                       |
 | `scope`         | `setupDOM` and later   | The `SmartScope` of the codeblocks element.                                                                                                |
 | `runner`        | `init` and later       | Execution controller. `this.runner.postMessage(cmd, data)` sends a message to the worker (requires `data-message-passing`).               |
 
 `canvasElement`, `outputElement`, `scope` and `runner` belong to the playground and are injected before each lifecycle call. Do not rely on them inside `create`.
+
+### Resolving `@assets/` URLs
+
+If your library loads files from URLs it gets from the worker or from `DATA` blocks, resolve the `@assets/` placeholder the same way the built-in libraries do:
+
+```javascript
+export default {
+    resolve(url) {
+        return url.startsWith('@assets/') ? this.ASSETS_URL + url.substring('@assets/'.length) : url
+    },
+    create(context) {
+        return {
+            load: (url) => fetch(this.resolve(url)),
+        }
+    },
+}
+```
 
 ## Lifecycle methods
 

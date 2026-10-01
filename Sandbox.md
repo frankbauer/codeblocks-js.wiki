@@ -25,6 +25,11 @@ This version runs in a sandboxed environment using a `with(sandbox)` proxy. It p
 
   `this.CODE` always reflects the editor contents. To change the code for a run, use `alterCodeBeforeRun(code)`.
 - `LANGUAGE`: The language of the app's code, as set in the settings: `'java'`, `'javascript'`, `'python'` or `'glsl'`.
+- `this.ASSETS_URL` (v102, only via `this`): URL of the asset folder bundled with CodeBlocks, always ending in `/`. Use it instead of hard-coded paths so the script works in every installation (see [Base URL and Bundled Assets](Mounting#base-url-and-bundled-assets)):
+
+  ```javascript
+  td.css('background-image', `url(${this.ASSETS_URL}maze/wall/${pattern}.png)`)
+  ```
 - `sanitizeMarkup(html, { strict })`: Returns `html` with everything executable removed (scripts, `on*` handlers, `javascript:` links, iframes, forms, ...).
     - `strict: true` (default): only formatting markup survives (text styles, lists, tables, links, images, SVG, MathML, `style`/`class` attributes). Form controls, `<style>` elements, `id`s and `name`s are removed as well. The test protocol of the [testManager](Library-testManager) and the [badgeManager](Library-badgeManager) use this mode.
     - `strict: false`: also keeps form controls, `<style>` elements, `id`s and custom attributes. TEXT blocks use this mode.

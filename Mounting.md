@@ -20,6 +20,31 @@ Include the library's CSS in your `<head>` and the JavaScript at the end of your
 
 The library will automatically call `codeblocks.loadAndMount()` when loaded.
 
+## Base URL and Bundled Assets
+
+CodeBlocks loads its runtime files (compilers, `js/three.js`, `js/chart.js`, …) relative to a base URL. Set it with a meta tag; the value must end with `/`:
+
+```html
+<meta name="codeblocks-baseurl" content="/" />
+```
+
+The images, sprites and scenes shipped with CodeBlocks live in the `assets/` folder below that base URL (`public/assets/` in the repository). Where that folder ends up depends on the installation:
+
+| Environment     | `codeblocks-baseurl`                                                                   | Asset folder                       |
+| --------------- | -------------------------------------------------------------------------------------- | ---------------------------------- |
+| Demo / lernwerk | `/`                                                                                    | `/assets/`                         |
+| ILIAS plugin    | `./Customizing/global/plugins/Modules/TestQuestionPool/Questions/assCodeQuestion/codeblocks/<version>/` | `<codeblocks-baseurl>assets/` |
+
+So that content works everywhere, do not hard-code the asset folder. Instead, start the URL with the placeholder **`@assets/`**. It is replaced with `<codeblocks-baseurl>assets/`:
+
+```java
+// loads /assets/floatingworld/Player1.png in the demo and
+// .../assCodeQuestion/codeblocks/<version>/assets/floatingworld/Player1.png in ILIAS
+Image player = new Image("@assets/floatingworld/Player1.png");
+```
+
+The placeholder is only recognized at the very start of the URL (exactly `@assets/`). It is resolved by the [canvasManager](Library-canvasManager) for `Image` sources. [Playground scripts](Sandbox) (v102) and your own [libraries](Libraries#properties-available-via-this) get the asset folder as `this.ASSETS_URL`, so they can build URLs directly (`` `${this.ASSETS_URL}maze/wall/0101.png` ``) or resolve `@assets/` URLs they receive.
+
 ## Manual Mounting
 
 If you add content dynamically (e.g., via AJAX), you can manually trigger mounting:
