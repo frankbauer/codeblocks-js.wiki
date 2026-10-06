@@ -117,6 +117,7 @@ The art lives in `art/Tiles` (tile sheets and Aseprite files). `art/Tiles/build_
 - `public/assets/tilemap/tilemap.json`: the description below,
 - `public/assets/tilemap/themes/*.png`: the four tile sheets,
 - `public/assets/tilemap/sprites/*.png`: the animated sprites, exported from Aseprite as horizontal strips,
+- `public/assets/tilemap/LICENSE`: copy of `art/Tiles/LICENSE`. The art was created by T. Miehm and is licensed under CC BY-NC 4.0; credit "Tile map art by T. Miehm".
 - with `--java <teavm-javac>/compiler/src/classlibApi/java`: the generated `Terrain`, `Decoration`, `SpriteType`, `CharacterType` and `Theme` classes.
 
 ```
