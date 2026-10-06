@@ -123,9 +123,9 @@ Mouse-down events are only forwarded if the playground allowed them (e.g. `canva
 A `Sprite` cuts its frames from a sprite sheet (an `Image`). Frames are numbered row by row across the whole sheet; a sprite uses `frameCount` frames starting at `firstFrame`, so several sprites can share one sheet (e.g. one animation per row). The animation runs in the browser: after `play()` no further messages are needed.
 
 ```java
-Image sheet = new Image("@assets/snowmeadow/snowman.webp");
-// 90 x 53 px per frame, frames 30..59 of the sheet (second variant), 21 fps, no loop
-Sprite snowman = new Sprite(sheet, 90, 53, 30, 30, 21, false);
+Image sheet = new Image("@assets/snowman/snowman.webp");
+// 90 x 53 px per frame, 61 frames per variant: frames 61..121 are the second variant, 43 fps, no loop
+Sprite snowman = new Sprite(sheet, 90, 53, 61, 61, 43, false);
 snowman.show(new Vec2D(200, 120), 1.0, new Vec2D(0.5, 0.6)); // put it on the sprite layer
 snowman.setDepth(3);                                           // larger depth = in front
 snowman.setOnEnded(s -> System.out.println("melted"));
