@@ -53,9 +53,10 @@ All 2D arrays are indexed `[row][column]`, so they look like the map in the sour
 | `SpriteType`    | enum        | Everything a `MapSprite` can show. Top-down: all single decorations, the multi-tile `VILLAGE` (2 x 2) and `CASTLE` (3 x 2) and the animated sprites `VOLCANO`, `ARROW`, `LEVEL_POINT_RED/YELLOW`, `BOOK`, `DUCK_*`, `SHARK`, `SHARK_SWIMMING`, `SHIPWRECK`, `GRASS_WIND*`, `WATER_RIPPLES*`. Isometric: `SNOWMAN` (5 variants, `"melt"`), `SNOWMAN_XMAS` (6, `"melt"`), `FIRE` (`"burn"`, `"ignite"`, `"burning"`, `"burnOut"`), `SNOW` (4, `"snowing"`), `TREES` (20), `STONES` (20), `HUT` (6 colors). `columns`, `rows`, `animated`, `variants`, `isometric`. |
 | `CharacterType` | enum        | Top-down: `HERO` (walks on land) and `SHIP` (sails on water). Isometric: the game figures `FIGURE_<COLOR>[_LOADED][_BIG]` with the colors `BLUE`, `GREEN`, `GRINCH`, `SNOWMAN`, `SNOWMAN_XMAS`. `onWater`, `speed`, `isometric`, `canEnter(terrain)`. |
 | `Projection`    | enum        | `TOP_DOWN` (default), `ISOMETRIC`. |
+| `Animation`     | `String`    | Names of the sprite animations for `MapSprite.play(...)`: `MELT`, `BURN`, `IGNITE`, `BURNING`, `BURN_OUT`, `SNOWING`, `OPEN`, `CLOSE`, `SMOKE`, `SPARKS`, `LAVA`, ... |
 | `Direction`     | enum        | `N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW` (and `UP`, `DOWN`, `LEFT`, `RIGHT`), with `dx`, `dy`. `Direction.of(dx, dy)`. |
 
-The values of `Terrain` and `Decoration` are the tile indices in the theme sheets (20 tiles per row), so a map keeps its meaning in every theme. These classes are generated from `tilemap.json` (see [Assets](#assets)).
+The values of `Terrain` and `Decoration` are the tile indices in the theme sheets (20 tiles per row), so a map keeps its meaning in every theme. `Terrain`, `Decoration`, `SpriteType`, `Animation`, `CharacterType` and `Theme` are generated from `tilemap.json` (see [Assets](#assets)).
 
 ### `TileMap`
 
@@ -82,7 +83,7 @@ The values of `Terrain` and `Decoration` are the tile indices in the theme sheet
 
 | Method | Description |
 | ------ | ----------- |
-| `play()`, `play(animation)`, `play(animation, loop)` | Plays the default or a named animation (see the `SpriteType` docs, e.g. `"open"`/`"close"` of `BOOK`, `"smoke"`/`"sparks"`/`"lava"` of `VOLCANO`). |
+| `play()`, `play(animation)`, `play(animation, loop)` | Plays the default or a named animation. The names are constants in `Animation` (generated), e.g. `Animation.OPEN`/`Animation.CLOSE` of `BOOK`, `Animation.SMOKE`/`SPARKS`/`LAVA` of `VOLCANO`, `Animation.MELT` of the snowmen. |
 | `stop()`, `setFrame(frame)` | Stops at the current / a given frame (of the variant). |
 | `setVariant(v)`, `getVariant()` | The look of sprites with several `variants`. |
 | `setPosition(c, r)`, `moveTo(c, r, seconds)` | Moves immediately / glides. |
@@ -115,7 +116,7 @@ MapSprite snowman = new MapSprite(map, SpriteType.SNOWMAN, 3, 2);
 new MapSprite(map, SpriteType.HUT, 5, 0, 2);             // the third hut color
 MapCharacter figure = new MapCharacter(map, CharacterType.FIGURE_BLUE_BIG, 0, 0);
 map.sunRay(3, 2);
-snowman.play("melt");
+snowman.play(Animation.MELT);
 map.tintCell(3, 2, new Color(0.35, 0.6, 0.8, 0.5), 1.4);
 figure.goTo(4, 3);
 ```
