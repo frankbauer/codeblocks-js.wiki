@@ -188,6 +188,7 @@ The block then always uses the code shipped with the current version of codebloc
 | [Canvas Manager](Library-canvasManager)  | `canvasManager` | `objectManager` | Gives worker code a 2D canvas, images, input events and an animation tick.                    |
 | [Badge Manager](Library-badgeManager)    | `badgeManager`  | `badges` DATA block | Displays badges (achievements) and reveals them as tests pass.                          |
 | [Test Manager](Library-testManager)      | `testManager`   | `badgeManager` (optional) | Renders a test protocol and toggles/inspects test code.                           |
+| [Tile Map](Library-tileMap)              | `tileMap`       | `objectManager` (RPC), `canvasManager` (keys) | Pixel art tile maps with sprites and walking characters (`de.fau.tf.lgdv.tilemap`). |
 
 Add the dependencies first. A typical setup for Java graphics applications is:
 
@@ -198,3 +199,5 @@ objectManager  →  domManager  →  canvasManager  →  PLAYGROUND
 The Java classes that talk to these libraries (`Canvas`, `Layer`, `Image`, … in `de.fau.tf.lgdv.graphics`) need `data-message-passing` and usually `data-keep-alive` enabled. See `public/examples/canvas` for a complete configuration.
 
 For tests with badges, use `badgeManager  →  testManager  →  PLAYGROUND`. See `public/examples/hellonewworld` for a complete configuration.
+
+For tile maps, use `objectManager  →  canvasManager  →  tileMap  →  PLAYGROUND` (see `public/examples/tilemap-interactive`), or only `tileMap` for programs that record their commands in a `CommandBuffer` (see `public/examples/tilemap`).
